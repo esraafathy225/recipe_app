@@ -1,5 +1,7 @@
 import 'package:json_annotation/json_annotation.dart';
 
+part 'recipe.g.dart';
+
 @JsonSerializable()
 class Recipe {
   final String name;
@@ -15,4 +17,6 @@ class Recipe {
       required this.rating,
       required this.ingredients});
 
+  factory Recipe.fromJson(Map<String,dynamic> json)=>
+      _$RecipeFromJson(json);
 }

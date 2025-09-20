@@ -40,7 +40,10 @@ class HomeScreen extends StatelessWidget {
               color: Color(0xFFE23E3E),
             ));
           } else if (state is RecipeError) {
-            return Center(child: Text(state.message));
+            return Padding(
+              padding: const EdgeInsets.all(8.0),
+              child: Center(child: Text(state.message)),
+            );
           } else if (state is RecipeLoaded) {
             return ListView.builder(
                 itemCount: state.recipes.length,
